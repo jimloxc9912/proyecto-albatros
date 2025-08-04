@@ -1,1 +1,87 @@
-<p>contact works!</p>
+<div class="container">
+    <h2>Formulario de Contacto</h2>
+
+    <form [formGroup]="contactoForm" (ngSubmit)="onSubmit()" class="form">
+        <!-- Nombre Completo -->
+        <div class="form-group">
+            <label> Nombre Completo * </label>
+            <input type="text" formControlName="nombreCompleto" [class.error]="isFieldInvalid('nombreCompleto')" />
+            @if (isFieldInvalid('nombreCompleto')) {
+            <div class="error-message">
+                @if (contactoForm.get('nombreCompleto')?.errors?.['required']) {
+                <span>El nombre completo es obligatorio</span>
+                } @if (contactoForm.get('nombreCompleto')?.errors?.['minlength']) {
+                <span>El nombre debe tener mínimo 3 caracteres</span>
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label> Email * </label>
+            <input type="email" formControlName="email" [class.error]="isFieldInvalid('email')" />
+            @if (isFieldInvalid('email')) {
+            <div class="error-message">
+                @if (contactoForm.get('email')?.errors?.['required']) {
+                <span>El email es obligatorio</span>
+                } @if (contactoForm.get('email')?.errors?.['email']) {
+                <span>Ingresa un email válido</span>
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Teléfono -->
+        <div class="form-group">
+            <label> Teléfono (opcional) </label>
+            <input type="tel" formControlName="telefono" placeholder="Ej: 5512345678901"
+                [class.error]="isFieldInvalid('telefono')" />
+            @if (isFieldInvalid('telefono')) {
+            <div class="error-message">
+                @if (contactoForm.get('telefono')?.errors?.['pattern']) {
+                <span>El teléfono debe tener exactamente 13 dígitos</span>
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Mensaje -->
+        <div class="form-group">
+            <label> Mensaje * </label>
+            <textarea formControlName="mensaje" rows="5" [class.error]="isFieldInvalid('mensaje')"></textarea>
+            @if (isFieldInvalid('mensaje')) {
+            <div class="error-message">
+                @if (contactoForm.get('mensaje')?.errors?.['required']) {
+                <span>El mensaje es obligatorio</span>
+                } @if (contactoForm.get('mensaje')?.errors?.['minlength']) {
+                <span>El mensaje debe tener mínimo 50 caracteres</span>
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Términos -->
+        <div class="form-group terms">
+            <label>
+                <input type="checkbox" formControlName="aceptarTerminos" />
+                <span>Acepto los términos y condiciones *</span>
+            </label>
+            @if (isFieldInvalid('aceptarTerminos')) {
+            <div class="error-message">Debes aceptar los términos y condiciones</div>
+            }
+        </div>
+
+        <!-- Botón Enviar -->
+        <div class="button-container">
+            <button type="submit" [disabled]="contactoForm.invalid" [class.disabled]="contactoForm.invalid">
+                Enviar Mensaje
+            </button>
+        </div>
+    </form>
+
+    <!-- Mensaje de Éxito -->
+    @if (mensajeExito) {
+    <div class="success-message">{{ mensajeExito }}</div>
+    }
+</div>

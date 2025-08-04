@@ -9,7 +9,7 @@
       class="mobile-menu-btn" 
       (click)="toggleMenu()" 
       aria-label="Abrir o cerrar menú de navegación"
-      aria-expanded="{{ menuOpen ? 'true' : 'false' }}"
+      [attr.aria-expanded]="menuOpen"
       aria-controls="nav-links"
     >
       <span class="menu-icon" aria-hidden="true">☰</span>
