@@ -1,0 +1,45 @@
+<nav class="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-container">
+    <a routerLink="/home" class="nav-logo">
+      <span class="nav-logo-text">Proyecto Albatros</span>
+    </a>
+    
+    <!-- Botón del menú móvil con ARIA -->
+    <button 
+      class="mobile-menu-btn" 
+      (click)="toggleMenu()" 
+      aria-label="Abrir o cerrar menú de navegación"
+      aria-expanded="{{ menuOpen ? 'true' : 'false' }}"
+      aria-controls="nav-links"
+    >
+      <span class="menu-icon" aria-hidden="true">☰</span>
+    </button>
+    
+    <!-- Enlaces de navegación con id referenciado por aria-controls -->
+    <div 
+      class="nav-links" 
+      [class.open]="menuOpen" 
+      id="nav-links"
+    >
+      <a 
+        routerLink="/home" 
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact:true}"
+        class="nav-link"
+        (click)="closeMenu()"
+        aria-current="page"
+      >
+        <span class="nav-link-text">Home</span>
+      </a>
+      
+      <a 
+        routerLink="/contact" 
+        routerLinkActive="active"
+        class="nav-link"
+        (click)="closeMenu()"
+      >
+        <span class="nav-link-text">Contacto</span>
+      </a>
+    </div>
+  </div>
+</nav>
